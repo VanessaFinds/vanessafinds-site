@@ -1,0 +1,70 @@
+:root{
+  --cream:#f8f4ee; --linen:#efe8dd; --sand:#e2d7c6; --ink:#3a3a3a; --muted:#7c6f62; --line:#ddd2c2;
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Montserrat",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.7 var(--sans)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:.06em;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,5vw,3.4rem);text-transform:uppercase}
+h2{font-size:1.9rem;text-transform:uppercase}
+
+.top{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 20px 0;background:var(--cream)}
+.brand img{width:190px}
+.cats{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);width:100%;max-width:1100px}
+.cats a{text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500}
+.cats a:hover{color:var(--muted)}
+
+main{max-width:1100px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 12px}
+.hero{text-align:center;padding:64px 0 40px;max-width:760px;margin:0 auto}
+.hero.small{padding:48px 0 24px}
+.lede{font-size:1.05rem;color:var(--muted);margin:0 auto;max-width:560px}
+
+.latest>h2,.more>h2{text-align:center;font-size:1.5rem;margin:24px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:34px 26px;margin-bottom:64px}
+.card{text-decoration:none;display:flex;flex-direction:column;gap:8px}
+.card img{aspect-ratio:2/3;object-fit:cover;background:var(--linen);transition:opacity .2s}
+.card:hover img{opacity:.88}
+.card-cat{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:6px}
+.card-title{font-family:var(--serif);font-size:1.3rem;line-height:1.2}
+.empty{text-align:center;color:var(--muted);padding:40px 0 80px}
+
+.post{max-width:720px;margin:0 auto;padding:52px 0 30px;text-align:center}
+.post h1{font-size:clamp(1.9rem,4.4vw,2.9rem)}
+.disclosure-line{font-size:.78rem;color:var(--muted);font-style:italic}
+.hero-img{margin:28px auto 34px;max-width:560px}
+.prose{text-align:left;font-size:1.02rem}
+.prose h2{font-size:1.4rem;margin-top:1.6em}
+.page .prose{margin-top:20px}
+
+.shop{margin-top:46px;padding:38px 30px 30px;background:var(--linen)}
+.items{list-style:none;margin:0;padding:0;text-align:left}
+.item{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:18px;padding:16px 0;border-bottom:1px solid var(--sand)}
+.item:last-child{border-bottom:0}
+.item-type{grid-column:1;font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.item-name{grid-column:1;font-weight:500}
+.item-note{grid-column:1;font-size:.85rem;color:var(--muted)}
+.item .btn{grid-column:2;grid-row:1/span 3}
+.btn{display:inline-block;background:var(--ink);color:var(--cream);text-decoration:none;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:12px 18px;white-space:nowrap}
+.btn:hover{background:#000}
+.btn-lg{padding:16px 30px;font-size:.75rem;margin-top:12px}
+
+.foot{margin-top:40px;background:var(--ink);color:var(--linen);text-align:center;padding:46px 20px 30px}
+.foot-logo{width:150px;margin:0 auto 18px;filter:invert(93%) sepia(8%) saturate(300%) hue-rotate(340deg)}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin:0 0 18px}
+.foot-links a{text-decoration:none;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.fine{font-size:.72rem;opacity:.7;max-width:640px;margin:6px auto}
+
+@media (max-width:600px){
+  .brand img{width:150px}
+  .cats{gap:4px 16px}
+  .hero{padding:40px 0 24px}
+  .grid{grid-template-columns:1fr 1fr;gap:24px 14px}
+  .card-title{font-size:1.1rem}
+  .shop{padding:28px 18px 20px}
+  .item{grid-template-columns:1fr}
+  .item .btn{grid-column:1;grid-row:auto;margin-top:10px;justify-self:start}
+}
