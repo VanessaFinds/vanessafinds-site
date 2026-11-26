@@ -24,13 +24,15 @@ def slugify(s):
 
 def load_outfits():
     outs = []
-    for f in sorted((CONTENT / "outfits").glob("*/outfit.json")):
+    files = list((CONTENT / "outfits").glob("*/outfit.json")) + list((CONTENT / "finds").glob("*/post.json"))
+    for f in sorted(files):
         o = json.loads(f.read_text())
+        o["kind"] = "outfits" if f.name == "outfit.json" else "finds"
         if o.get("draft") and not (SITE.get("show_drafts") or os.environ.get("PREVIEW")):
             continue
         o["dir"] = f.parent
         o["slug"] = f.parent.name
-        o["url"] = f"/outfits/{o['slug']}/"
+        o["url"] = f"/{o['kind']}/{o['slug']}/"
         o["dt"] = datetime.date.fromisoformat(o["date"])
         outs.append(o)
     return sorted(outs, key=lambda o: o["dt"], reverse=True)
@@ -49,7 +51,7 @@ def page(title, body, desc="", path="/", image=None, extra_head=""):
 <link rel="canonical" href="{BASE}{path}">
 <meta property="og:site_name" content="{e(SITE['name'])}"><meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc or SITE['tagline'])}"><meta property="og:url" content="{BASE}{path}">
-<meta property="og:image" content="{img}"><meta property="og:type" content="{'article' if path.startswith('/outfits/') else 'website'}">
+<meta property="og:image" content="{img}"><meta property="og:type" content="{'article' if path.startswith(('/outfits/', '/finds/')) else 'website'}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,7 +86,7 @@ def grid(outs):
 
 
 def build_outfit(o, outs):
-    dest = OUT / "outfits" / o["slug"]
+    dest = OUT / o["kind"] / o["slug"]
     dest.mkdir(parents=True, exist_ok=True)
     for f in o["dir"].iterdir():
         if f.suffix.lower() in (".jpg", ".jpeg", ".png", ".webp"):
@@ -95,7 +97,7 @@ def build_outfit(o, outs):
         items += f"""<li class="item">
   <span class="item-type">{e(it.get('type',''))}</span>
   <span class="item-name">{e(it['name'])}</span>{note}
-  <a class="btn" href="{e(it['url'])}" rel="sponsored nofollow noopener" target="_blank">Shop on Amazon</a>
+  <a class="btn" href="{e(it['url'])}" rel="sponsored nofollow noopener" target="_blank">Shop on {e(it.get('store', 'Amazon'))}</a>
 </li>"""
     paras = "".join(f"<p>{e(p)}</p>" for p in o["body"])
     more = [x for x in outs if x is not o][:3]
@@ -106,15 +108,15 @@ def build_outfit(o, outs):
     body = f"""<article class="post">
   <p class="eyebrow">{e(o['category'])} · {o['dt'].strftime('%B %-d, %Y')}</p>
   <h1>{e(o['title'])}</h1>
-  <p class="disclosure-line">This post contains affiliate links. <a href="/disclosure/">Learn more</a>.</p>
+  <p class="disclosure-line">{e(o.get('sponsor_note', 'This post contains affiliate links.'))} <a href="/disclosure/">Learn more</a>.</p>
   <figure class="hero-img"><img src="{o['url']}{o['pin']}" alt="{e(o['title'])}" data-pin-description="{e(pin_desc)}" width="1000" height="1500"></figure>
   <div class="prose">{paras}</div>
   <section class="shop">
-    <h2>Shop the Look</h2>
+    <h2>{'Shop the Look' if o['kind'] == 'outfits' else 'Shop It'}</h2>
     <ul class="items">{items}</ul>
   </section>
 </article>
-{('<section class="more"><h2>More Outfits</h2>' + grid(more) + '</section>') if more else ''}"""
+{('<section class="more"><h2>You Might Also Like</h2>' + grid(more) + '</section>') if more else ''}"""
     ld_tag = f'<script type="application/ld+json">{ld}</script>'
     (dest / "index.html").write_text(page(o["title"], body, o["description"], o["url"], o["url"] + o["pin"], ld_tag))
 
@@ -141,18 +143,18 @@ def main():
         build_outfit(o, outs)
 
     hero = f"""<section class="hero">
-  <p class="eyebrow">Amazon Fashion Finds</p>
+  <p class="eyebrow">Amazon &amp; TikTok Shop Finds</p>
   <h1>{e(SITE['headline'])}</h1>
   <p class="lede">{e(SITE['tagline'])}</p>
 </section>"""
-    (OUT / "index.html").write_text(page(SITE["name"], hero + '<section class="latest"><h2>Latest Outfits</h2>' + grid(outs) + "</section>"))
+    (OUT / "index.html").write_text(page(SITE["name"], hero + '<section class="latest"><h2>Latest Finds</h2>' + grid(outs) + "</section>"))
 
     for c in SITE["categories"]:
         sub = [o for o in outs if o["category"] == c or c in o.get("tags", [])]
         d = OUT / "category" / slugify(c)
         d.mkdir(parents=True, exist_ok=True)
-        body = f'<section class="hero small"><p class="eyebrow">Outfits</p><h1>{e(c)}</h1></section>' + grid(sub)
-        (d / "index.html").write_text(page(c, body, f"{c} outfit ideas with every piece linked.", f"/category/{slugify(c)}/"))
+        body = f'<section class="hero small"><p class="eyebrow">Shop by category</p><h1>{e(c)}</h1></section>' + grid(sub)
+        (d / "index.html").write_text(page(c, body, f"{c} finds and ideas from Vanessa, with every product linked.", f"/category/{slugify(c)}/"))
 
     build_static_pages()
 

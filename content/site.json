@@ -2,9 +2,16 @@
   "name": "Vanessa Finds",
   "domain": "vanessafinds.com",
   "url": "https://vanessafinds.com",
-  "headline": "Outfits for real mom life",
-  "tagline": "Put-together Amazon outfits for school pickup, soccer sidelines, beach days and date night, with every piece linked.",
-  "categories": ["Everyday Mom Style", "Soccer Mom Style", "Holiday Outfits", "Beach Mom", "Date Night"],
+  "headline": "Real finds for real mom life",
+  "tagline": "Outfits, home finds, beauty and wellness picks I actually use as a busy mom of four, with every product linked.",
+  "categories": [
+    "Outfits",
+    "Home & Kitchen",
+    "Beauty",
+    "Wellness",
+    "Mom Life",
+    "Gift Guides"
+  ],
   "socials": {
     "Instagram": "https://www.instagram.com/vanessa.finds/",
     "TikTok": "https://www.tiktok.com/@vanessa_finds",
